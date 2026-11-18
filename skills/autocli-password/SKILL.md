@@ -11,7 +11,10 @@ description: >-
   `Permission denied (publickey)`. Un secret verrouillé n'est jamais un « non mesuré » : ouvre la
   fenêtre masquée, seed la clé, rejoue l'appel. GESTE 0 BLOQUANT, avant d'écrire la moindre ligne
   de commande : `secret-agent.mjs keys` — le secret est peut-être déjà en RAM. Ouvrir une fenêtre
-  sur un secret déjà mémorisé est un défaut, pas une précaution.
+  sur un secret déjà mémorisé est un défaut, pas une précaution. EXCEPTION : une erreur de connexion
+  d'un MCP qui gère lui-même sa connexion (`CONNEXION_REQUISE`, `IDENTIFIANTS_REFUSES`, `CONNEXION_EN_COURS`) ne déclenche PAS
+  ce skill — le MCP ouvre lui-même sa page de connexion (ou donne un lien) : une seule voie, jamais
+  la fenêtre masquée en plus.
 ---
 
 # autoCLIpassword — exécution autonome de commandes à secret
