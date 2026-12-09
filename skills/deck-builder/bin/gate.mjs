@@ -228,7 +228,7 @@ for (const el of slide.querySelectorAll('*')) {
   if (r.width < 1 || r.height < 1) continue;
 
   const isText = hasOwnText(el);
-  const isMedia = MEDIA.has(el.tagName);
+  const isMedia = MEDIA.has(el.tagName.toUpperCase()); // svg inline = 'svg' minuscule (HTML) : sans toUpperCase, il était invisible au gate
   const painted = isPainted(cs) || parseFloat(cs.borderLeftWidth) > 0;
 
   const box = { x: r.x, y: r.y, w: r.width, h: r.height, right: r.right, bottom: r.bottom };
