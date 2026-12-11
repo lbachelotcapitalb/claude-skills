@@ -477,3 +477,12 @@ d'accuser la saisie**, lis la ligne qui correspond, et le fichier si elle te con
 | Une API rend 403 avec un jeton du coffre | lis le CORPS de la réponse ; 401 ≠ 403 ; pose un `User-Agent` réaliste |
 | `bw get item` rend du vide ou traîne | `bw` est stateful : charge UNE fois dans l'agent ; refuse bruyamment une sortie vide ; `timeout` n'existe pas sur macOS |
 | Tu vas faire retaper une valeur saisie dans cette session | `vault-add.mjs --value-cache-key <clé>` — et compare d'abord la date de révision au coffre |
+
+## Un jeton copié depuis un terminal arrive COUPÉ en deux lignes (11/12/2026)
+
+**Symptôme** : jeton `claude setup-token` collé dans la fenêtre, écrit dans `.env`, puis `. ./.env` répond
+`line 12: <fin du jeton>: command not found`. **Cause** : le terminal coupe l'affichage d'un long jeton ; la copie
+emporte un retour à la ligne et une espace de tête. **Règle** : pour un jeton (pas une phrase de passe), retirer TOUT
+blanc avant écriture (`re.sub(r"\s+","",t)`), puis tester l'outil réel (`claude -p`) avant de conclure.
+Et `claude setup-token` lancé via `!` dans l'app imprime la fin du jeton dans la transcription : le lancer dans un vrai
+terminal.
